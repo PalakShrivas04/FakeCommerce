@@ -7,24 +7,27 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Column;
 import jakarta.persistence.Table;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
-import lombok.Data;
+import lombok.Getter;
 import lombok.NoArgsConstructor;
+import lombok.Setter;
 
-@Data
+
 @AllArgsConstructor
 @NoArgsConstructor
 @Builder
 @Entity
+@Getter
+@Setter
 @Table(name="products")
-public class Product {
+public class Product extends BaseEntity{
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY) //auto increment specially for mysql
-    private Long id; //primary key
+    
 
     @Column(nullable = false)
     private String title; //not null
@@ -37,7 +40,9 @@ public class Product {
 
     private String image;
 
-    private String category;
+    @ManyToOne  //can be read as many products can have one category
+    @JoinColumn(name = "category_id", nullable=false)
+    private Category category;
 
     private String rating;
    

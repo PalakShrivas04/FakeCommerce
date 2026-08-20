@@ -7,6 +7,7 @@ import java.util.*;
 import org.springframework.data.repository.support.Repositories;
 import org.springframework.stereotype.Service;
 
+import com.example.FakeCommerce.schema.Category;
 import com.example.FakeCommerce.schema.Product;
 import com.example.dtos.CreateProductRequestDto;
 
@@ -17,6 +18,7 @@ import lombok.RequiredArgsConstructor;
 public class ProductService {
 
     private final ProductRepository productRepository;
+    private final CategoryService categoryService;
 
     public List<Product> getAllProducts() {
         return productRepository.findAll();   
@@ -28,12 +30,14 @@ public class ProductService {
     }
 
     public Product createProduct(CreateProductRequestDto requestDto) {
+        Category category = categoryService.getCategoryById(requestDto.getCategoryId());
+        
         Product newProduct = Product.builder()
                 .title(requestDto.getTitle())
                 .description(requestDto.getDescription())
                 .image(requestDto.getImage())
                 .price(requestDto.getPrice())
-                .category(requestDto.getCategory())
+                .category(category)
                 .rating(requestDto.getRating())
                 .build();
 
@@ -47,5 +51,10 @@ public class ProductService {
 
     public List<Product> getProductsByCategory(String category) {
         return productRepository.findByCategory(category);
+    }
+
+
+    public List<String> getAllCategories(){
+        return productRepository.findAllCategories();
     }
 }
