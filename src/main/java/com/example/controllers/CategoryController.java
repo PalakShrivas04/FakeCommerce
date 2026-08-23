@@ -14,7 +14,6 @@ import com.example.FakeCommerce.schema.Category;
 import com.example.FakeCommerce.services.CategoryService;
 import com.example.dtos.CreateCategoryRequestDto;
 
-
 import lombok.RequiredArgsConstructor;
 
 @RestController
@@ -44,4 +43,7 @@ public class CategoryController {
     public void deleteCategory(@PathVariable Long id) {
         categoryService.deleteCategory(id);
     }
+
+
+    
 }

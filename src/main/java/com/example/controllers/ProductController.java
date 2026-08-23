@@ -14,6 +14,8 @@ import org.springframework.web.bind.annotation.RestController;
 import com.example.FakeCommerce.schema.Product;
 import com.example.FakeCommerce.services.ProductService;
 import com.example.dtos.CreateProductRequestDto;
+import com.example.dtos.GetProductResponseDto;
+import com.example.dtos.GetProductWithDetailsResponseDto;
 
 import lombok.RequiredArgsConstructor;
 
@@ -28,8 +30,18 @@ public class ProductController {
 
 
     @GetMapping
-    public List<Product> getAllProducts() {
+    public List<GetProductResponseDto> getAllProducts() {
         return productService.getAllProducts();
+    }
+
+    @GetMapping("/{id}")
+    public GetProductResponseDto getProductById(@PathVariable Long id) {
+        return productService.getProductById(id);
+    }
+    
+    @GetMapping("/{id}/details")
+    public GetProductWithDetailsResponseDto getProductWithDetailsById(@PathVariable Long id) {
+        return productService.getProductWithDetailsById(id);
     }
 
     @PostMapping

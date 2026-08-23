@@ -4,6 +4,7 @@ import java.math.BigDecimal;
 
 
 import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
@@ -40,7 +41,7 @@ public class Product extends BaseEntity{
 
     private String image;
 
-    @ManyToOne  //can be read as many products can have one category
+    @ManyToOne(fetch = FetchType.LAZY)  //can be read as many products can have one category
     @JoinColumn(name = "category_id", nullable=false)
     private Category category;
 

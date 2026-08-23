@@ -1,15 +1,18 @@
 package com.example.FakeCommerce.services;
 
-import com.example.FakeCommerce.repositories.ProductRepository;
+import com.example.FakeCommerce.controllers.CategoryController;
 
-import java.util.*;
+import java.util.List;
+import java.util.stream.Collectors;
 
-import org.springframework.data.repository.support.Repositories;
 import org.springframework.stereotype.Service;
 
+import com.example.FakeCommerce.repositories.ProductRepository;
 import com.example.FakeCommerce.schema.Category;
 import com.example.FakeCommerce.schema.Product;
 import com.example.dtos.CreateProductRequestDto;
+import com.example.dtos.GetProductResponseDto;
+import com.example.dtos.GetProductWithDetailsResponseDto;
 
 import lombok.RequiredArgsConstructor;
 
@@ -17,18 +20,73 @@ import lombok.RequiredArgsConstructor;
 @RequiredArgsConstructor
 public class ProductService {
 
+    private final CategoryController categoryController;
     private final ProductRepository productRepository;
     private final CategoryService categoryService;
 
-    public List<Product> getAllProducts() {
-        return productRepository.findAll();   
+
+    public List<GetProductResponseDto> getAllProducts() {
+        List<Product> products = productRepository.findAll();
+
+        // List<GetProductResponseDto> responseDto = new ArrayList<>();
+
+        // for (Product product : products) {
+        //     GetProductResponseDto responseDto = GetProductResponseDto.builder()
+        //     .id(product.getId())
+        //     .title(product.getTitle())
+        // .description(product.getDescription())
+        // .price(product.getPrice())
+        // .image(product.getImage())
+        // .rating(product.getRating())
+        //             .build();
+        //     responseDto.add(responseDto);
+        // }
+
+        //return responseDtos
+
+        //stream api
+
+        return products.stream().map(product -> GetProductResponseDto.builder()
+    .id(product.getId())
+    .title(product.getTitle())
+    .description(product.getDescription())
+    .price(product.getPrice())
+    .image(product.getImage())
+    .rating(product.getRating())
+                .build())
+                .collect(Collectors.toList());
     }
 
-    public Product getProductById(Long id) {
+    public GetProductResponseDto getProductById(Long id) {
         return productRepository.findById(id)
+        .map(product -> GetProductResponseDto.builder()
+        .id(product.getId())
+        .title(product.getTitle())
+        .description(product.getDescription())
+        .price(product.getPrice())
+        .image(product.getImage())
+        .rating(product.getRating())
+        .build())
                 .orElseThrow(() -> new RuntimeException("Product not found"));
     }
 
+    public GetProductWithDetailsResponseDto getProductWithDetailsById(Long id) {
+       Product product = productRepository.findProductWithDetailsById(id)
+        .get(0);
+        
+        return GetProductWithDetailsResponseDto.builder()
+        .id(product.getId())
+        .title(product.getTitle())
+        .description(product.getDescription())
+        .price(product.getPrice())
+        .image(product.getImage())
+        .rating(product.getRating())
+        .category(product.getCategory().getName())
+        .build();
+
+    }
+
+        
     public Product createProduct(CreateProductRequestDto requestDto) {
         Category category = categoryService.getCategoryById(requestDto.getCategoryId());
         
