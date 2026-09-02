@@ -1,6 +1,6 @@
 package com.example.FakeCommerce.schema;
 
-import java.math.BigDecimal;
+
 
 
 import jakarta.persistence.Entity;
