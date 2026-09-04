@@ -10,6 +10,9 @@ import lombok.NoArgsConstructor;
 
 import java.util.*;
 
+import org.hibernate.annotations.SQLDelete;
+import org.hibernate.annotations.SQLRestriction;
+
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.JoinTable;
 import jakarta.persistence.ManyToMany;
@@ -20,6 +23,8 @@ import jakarta.persistence.ManyToMany;
 @Builder
 @Entity
 @Table(name="orders")
+@SQLDelete(sql="UPDATE orders SET deleted_at = CURRENT_TIMESTAMP WHERE id = ?")
+@SQLRestriction("deleted_at IS NULL")
 public class Order extends BaseEntity {
 
    private OrderStatus status;
