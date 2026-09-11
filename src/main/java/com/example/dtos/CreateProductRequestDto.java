@@ -2,6 +2,7 @@ package com.example.dtos;
 
 import java.math.BigDecimal;
 
+
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -24,6 +25,6 @@ public class CreateProductRequestDto {
 
     private Long categoryId;
 
-    private String rating;
+    private BigDecimal rating;
     
 }

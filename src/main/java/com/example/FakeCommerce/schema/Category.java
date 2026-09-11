@@ -4,6 +4,7 @@ package com.example.FakeCommerce.schema;
 import org.hibernate.annotations.SQLDelete;
 import org.hibernate.annotations.SQLRestriction;
 
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 
 import jakarta.persistence.Table;
@@ -23,6 +24,6 @@ import lombok.NoArgsConstructor;
 @SQLRestriction("deleted_at IS NULL")
 public class Category extends BaseEntity {
     
-    
+    @Column (nullable = false)
     private String name;
 }
